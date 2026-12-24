@@ -1,0 +1,121 @@
+import { useEffect, useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ArrowRight, Mail, MapPin } from "lucide-react";
+import profile from "../../data/profile.json";
+import { SplitText } from "../common/SplitText";
+import { GithubIcon, LinkedinIcon } from "../common/BrandIcons";
+import { goToSection, prefersReducedMotion } from "../../core/navigate";
+import { useMagnetic } from "../../hooks/useMagnetic";
+import { useLocalTime } from "../../hooks/useLocalTime";
+
+export function Hero({ ready }: { ready: boolean }) {
+  const root = useRef<HTMLElement>(null);
+  const primary = useRef<HTMLButtonElement>(null);
+  const tl = useRef<gsap.core.Timeline | null>(null);
+  const time = useLocalTime(profile.timezone);
+  useMagnetic(primary, 0.25);
+
+  // Build the intro paused so nothing flashes before the preloader lifts.
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      tl.current = gsap
+        .timeline({ paused: true, defaults: { ease: "expo.out" } })
+        .from(".hero-title .split-word > span", { yPercent: 110, duration: 1.2, stagger: 0.08 })
+        .from("[data-hero='fade']", { y: 24, opacity: 0, duration: 1, stagger: 0.07 }, 0.15)
+        .fromTo(
+          ".hero-photo .photo-frame",
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" },
+          0,
+        )
+        .from(".hero-photo img", { scale: 1.25, duration: 1.8 }, 0.2)
+        .from(".hero-photo .photo-caption", { opacity: 0, y: 10, duration: 0.8 }, 0.9)
+        .from(".contact-strip > *", { opacity: 0, y: 16, duration: 0.8, stagger: 0.06 }, 0.6);
+    }, root);
+    return () => {
+      ctx.revert();
+      tl.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (ready) tl.current?.play();
+  }, [ready]);
+
+  return (
+    <section className="hero" id="top" ref={root}>
+      <div className="container">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <span className="status-pill" data-hero="fade">
+              <span className="pulse-dot" aria-hidden="true" />
+              {profile.status}
+            </span>
+            <span className="hero-roles" data-hero="fade">
+              {profile.title}
+            </span>
+            <SplitText as="h1" className="hero-title" lines={profile.nameLines} accent={["Reddy"]} scroll={false} />
+            <p className="hero-tagline" data-hero="fade" dangerouslySetInnerHTML={{ __html: profile.tagline }} />
+            <div className="hero-ctas" data-hero="fade">
+              <button ref={primary} className="btn btn-primary" onClick={() => goToSection("milestones")}>
+                View my work <ArrowRight size={18} />
+              </button>
+              <button className="btn btn-ghost" onClick={() => goToSection("contact")}>
+                <Mail size={18} /> Contact me
+              </button>
+            </div>
+          </div>
+
+          <figure className="photo hero-photo">
+            <span className="photo-frame">
+              <img
+                src={profile.photo}
+                alt={`Portrait of ${profile.name}`}
+                width={380}
+                height={475}
+                fetchPriority="high"
+              />
+            </span>
+            <figcaption className="photo-caption">
+              <span>
+                <strong>{profile.name}</strong>
+                <span>{profile.brandRole}</span>
+              </span>
+              <em>
+                <span className="pulse-dot" aria-hidden="true" /> Available
+              </em>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="contact-strip">
+          <a href={profile.socials.linkedin} target="_blank" rel="noreferrer">
+            <span>
+              <LinkedinIcon width={14} height={14} /> LinkedIn
+            </span>
+            <strong>sheela-saivenkata-reddy</strong>
+          </a>
+          <a href={profile.socials.github} target="_blank" rel="noreferrer">
+            <span>
+              <GithubIcon width={14} height={14} /> GitHub
+            </span>
+            <strong>sheelasaivenkatareddy</strong>
+          </a>
+          <a href={`mailto:${profile.email}`}>
+            <span>
+              <Mail size={14} /> Email
+            </span>
+            <strong>{profile.email}</strong>
+          </a>
+          <div>
+            <span>
+              <MapPin size={14} /> {time} IST
+            </span>
+            <strong>{profile.location}</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

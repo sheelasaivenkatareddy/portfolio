@@ -2,43 +2,34 @@
   {
     "id": "zwapy",
     "company": "Zwapy Private Limited",
-    "role": "Co-Founder, CTO, COO & Executive Lead",
+    "role": "Co-Founder · CTO · COO",
     "period": "2026 – Present",
-    "location": "Bengaluru / Hybrid",
-    "ventureType": "EdTech & Talent Infrastructure",
-    "tagline": "Directing Technical Architecture, Product Roadmaps & Talent Placement Pipelines",
+    "location": "Bengaluru · Hybrid",
+    "ventureType": "EdTech & Talent",
+    "cover": "/images/moments/zwapy-fun-fest-02.jpg",
+    "mission": "Helping students prove what they can do, and connecting them to the companies looking for exactly that.",
     "highlights": [
-      "Directing end-to-end technical system architecture, product roadmaps, and full-stack front-end engineering using Next.js, React, Tailwind CSS, and cloud databases (Supabase/Firebase).",
-      "Spearheading company-wide operational workflows, agile sprint cadences, and strategic talent placement pipelines connecting universities to industry.",
-      "Engineered automated skill verification engines and high-concurrency applicant screening modules."
+      "Own the technical architecture and product roadmap end to end, and still write a lot of the front-end myself (Next.js, React, Tailwind).",
+      "Run day-to-day operations and sprint planning, and build the placement pipeline that links universities to hiring partners.",
+      "Built skill-verification and applicant-screening tools so students get noticed for real ability, not just a CV.",
+      "Brought the community together in person, hosting events like the Zwapy Fun Fest."
     ],
-    "metrics": {
-      "metric1": "100%",
-      "label1": "Cloud-Native Microservices",
-      "metric2": "< 120ms",
-      "label2": "Query Latency on Supabase"
-    },
-    "techStack": ["Next.js", "React", "Tailwind CSS", "Supabase", "Firebase", "TypeScript", "Agile Sprints"]
+    "techStack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Firebase"]
   },
   {
     "id": "parinayam",
     "company": "Parinayam Connect Private Limited",
-    "role": "Co-Founder, CTO, COO, CMO & Executive Lead",
+    "role": "Co-Founder · CTO · COO · CMO",
     "period": "2026 – Present",
-    "location": "Bengaluru / Regional",
-    "ventureType": "Community Discovery & Matchmaking Network",
-    "tagline": "Architecting Multi-Tier Verification Engines & Driving Omni-Channel GTM Funnels",
+    "location": "Bengaluru · Regional",
+    "ventureType": "Community & Matchmaking",
+    "cover": "/images/moments/parinayam-agreement-02.jpg",
+    "mission": "A matchmaking and community network built on one non-negotiable: every profile you see should be someone you can trust.",
     "highlights": [
-      "Engineering the core platform infrastructure, multi-tier profile verification engines, and secure high-concurrency database architecture while leading operations.",
-      "Formulating and executing multi-channel Go-To-Market (GTM) strategies, brand identity, and acquisition funnels as Chief Marketing Officer (CMO).",
-      "Instituted zero-trust credential authentication and real-time WebSocket communication channels."
+      "Built the core platform, including a multi-step profile verification flow and a secure, scalable database layer.",
+      "Lead go-to-market as CMO: brand, positioning and the channels that bring families to the platform.",
+      "Designed privacy-first sign-in and real-time chat so conversations stay safe and instant."
     ],
-    "metrics": {
-      "metric1": "99.9%",
-      "label1": "Platform Uptime Target",
-      "metric2": "End-to-End",
-      "label2": "Encrypted Identity Verification"
-    },
-    "techStack": ["Next.js", "Node.js", "Express", "PostgreSQL", "REST APIs", "WebSockets", "GTM Strategy"]
+    "techStack": ["Next.js", "Node.js", "Express", "PostgreSQL", "WebSockets", "Brand & GTM"]
   }
 ]

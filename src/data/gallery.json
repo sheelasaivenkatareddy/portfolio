@@ -1,27 +1,156 @@
-[
-  {
-    "id": "aws-summit-01",
-    "image": "/images/gallery/aws-summit-01.jpg",
-    "caption": "AWS Summit 2026 — exploring the latest in cloud and AI infrastructure"
-  },
-  {
-    "id": "aws-summit-03",
-    "image": "/images/gallery/aws-summit-03.jpg",
-    "caption": "On the ground at AWS Summit 2026"
-  },
-  {
-    "id": "aws-summit-02",
-    "image": "/images/gallery/aws-summit-02.jpg",
-    "caption": "AWS Summit 2026 — booth walkthroughs and dev tooling demos"
-  },
-  {
-    "id": "startup-safari-03",
-    "image": "/images/gallery/startup-safari-03.jpg",
-    "caption": "Startup Safari 2.0 — registration and networking"
-  },
-  {
-    "id": "startup-safari-02",
-    "image": "/images/gallery/startup-safari-02.jpg",
-    "caption": "Startup Safari 2.0 — with the organizing team"
-  }
-]
+{
+  "categories": [
+    {
+      "id": "milestones",
+      "label": "Company Milestones"
+    },
+    {
+      "id": "bts",
+      "label": "Bengaluru Tech Summit"
+    },
+    {
+      "id": "zwapy-fest",
+      "label": "Zwapy Fun Fest"
+    },
+    {
+      "id": "aws",
+      "label": "AWS Summit"
+    },
+    {
+      "id": "safari",
+      "label": "Startup Safari 2.0"
+    }
+  ],
+  "photos": [
+    {
+      "id": "parinayam-agreement-02",
+      "image": "/images/moments/parinayam-agreement-02.jpg",
+      "category": "milestones",
+      "title": "Parinayam Connect Private Limited: agreement signing",
+      "detail": "With mentors at Presidency Launchpad",
+      "place": "Presidency Launchpad, Bengaluru",
+      "date": "2026",
+      "focus": "center 40%"
+    },
+    {
+      "id": "parinayam-agreement-01",
+      "image": "/images/moments/parinayam-agreement-01.jpg",
+      "category": "milestones",
+      "title": "Parinayam Connect Private Limited: handing over the signed agreement",
+      "detail": "Second photo from the same signing day",
+      "place": "Presidency Launchpad, Bengaluru",
+      "date": "2026",
+      "focus": "center"
+    },
+    {
+      "id": "zwapy-agreement-01",
+      "image": "/images/moments/zwapy-agreement-01.jpg",
+      "category": "milestones",
+      "title": "Zwapy Private Limited: agreement signed with the co-founders",
+      "detail": "The founding team with the signed agreement",
+      "place": "Bengaluru",
+      "date": "2026",
+      "focus": "center 40%"
+    },
+    {
+      "id": "bengaluru-tech-summit-01",
+      "image": "/images/moments/bengaluru-tech-summit-01.jpg",
+      "category": "bts",
+      "title": "Bengaluru Tech Summit 2026",
+      "detail": "At the main event backdrop",
+      "place": "BIEC, Bengaluru",
+      "date": "Nov 2026",
+      "focus": "center 55%"
+    },
+    {
+      "id": "bengaluru-tech-summit-02",
+      "image": "/images/moments/bengaluru-tech-summit-02.jpg",
+      "category": "bts",
+      "title": "With a Unitree humanoid robot",
+      "detail": "Robotics expo floor, Bengaluru Tech Summit 2026",
+      "place": "BIEC, Bengaluru",
+      "date": "Nov 2026",
+      "focus": "center 25%"
+    },
+    {
+      "id": "zwapy-fun-fest-01",
+      "image": "/images/moments/zwapy-fun-fest-01.jpg",
+      "category": "zwapy-fest",
+      "title": "Hosting the Zwapy Fun Fest",
+      "detail": "On the mic, announcing the winners",
+      "place": "Bengaluru",
+      "date": "2026",
+      "focus": "center 70%"
+    },
+    {
+      "id": "zwapy-fun-fest-02",
+      "image": "/images/moments/zwapy-fun-fest-02.jpg",
+      "category": "zwapy-fest",
+      "title": "Zwapy Fun Fest: with the winner",
+      "detail": "Celebrating with the Zwapy team",
+      "place": "Bengaluru",
+      "date": "2026",
+      "focus": "center 55%"
+    },
+    {
+      "id": "aws-summit-01",
+      "image": "/images/gallery/aws-summit-01.jpg",
+      "category": "aws",
+      "title": "AWS Summit Bengaluru 2026",
+      "detail": "At the AWS entrance installation",
+      "place": "Whitefield, Bengaluru",
+      "date": "Apr 2026",
+      "focus": "center 60%"
+    },
+    {
+      "id": "aws-summit-02",
+      "image": "/images/gallery/aws-summit-02.jpg",
+      "category": "aws",
+      "title": "AWS Summit: \"Turn ideas into impact\"",
+      "detail": "At the AWS Summit Bengaluru stage wall",
+      "place": "Whitefield, Bengaluru",
+      "date": "Apr 2026",
+      "focus": "center 40%"
+    },
+    {
+      "id": "aws-summit-03",
+      "image": "/images/gallery/aws-summit-03.jpg",
+      "category": "aws",
+      "title": "Portrait at AWS Summit 2026",
+      "detail": "Between sessions at the summit",
+      "place": "Whitefield, Bengaluru",
+      "date": "Apr 2026",
+      "focus": "center 55%"
+    },
+    {
+      "id": "startup-safari-01",
+      "image": "/images/gallery/startup-safari-01.jpg",
+      "category": "safari",
+      "title": "Startup Safari 2.0: 2nd prize",
+      "detail": "All participating teams on stage",
+      "place": "Presidency University, Bengaluru",
+      "date": "2026",
+      "focus": "center"
+    },
+    {
+      "id": "startup-safari-02",
+      "image": "/images/gallery/startup-safari-02.jpg",
+      "category": "safari",
+      "title": "Startup Safari 2.0: with the organising team",
+      "detail": "After the final pitches",
+      "place": "Presidency University, Bengaluru",
+      "date": "2026",
+      "focus": "center 60%"
+    },
+    {
+      "id": "startup-safari-03",
+      "image": "/images/gallery/startup-safari-03.jpg",
+      "category": "safari",
+      "title": "Startup Safari 2.0: registration",
+      "detail": "Signing in on the day of the event",
+      "place": "Presidency University, Bengaluru",
+      "date": "2026",
+      "focus": "center 45%"
+    }
+  ]
+}

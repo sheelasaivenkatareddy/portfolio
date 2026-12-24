@@ -1,20 +1,74 @@
 {
   "name": "Sheela Saivenkata Reddy",
-  "shortName": "Sai Venkat",
+  "shortName": "Sheela Saivenkata Reddy",
+  "initials": "SR",
   "photo": "/images/profile.jpg",
-  "title": "CO-FOUNDER • CTO • COO • CMO • EXECUTIVE LEAD",
-  "heroRole": "Multi-Venture Tech Executive & Full-Stack Systems Engineer",
-  "bio": "I build and lead scalable web platforms and real-time AI products, from architecture to venture execution.",
-  "location": "Bengaluru / Nandyal, IN",
+  "roles": [
+    "Co-Founder",
+    "CTO",
+    "COO",
+    "CMO",
+    "Full-Stack Engineer",
+    "Product Builder",
+    "Community Host"
+  ],
+  "location": "Bengaluru / Nandyal, India",
+  "timezone": "Asia/Kolkata",
   "email": "venkatareddysai6@gmail.com",
-  "status": "Available for Strategic Advisory & Technical Leadership",
+  "status": "Open to collaborations, mentorship & advisory",
   "socials": {
     "linkedin": "https://in.linkedin.com/in/sheela-saivenkata-reddy",
-    "github": "https://github.com/sheelasaivenkatareddy",
-    "email": "mailto:venkatareddysai6@gmail.com"
+    "github": "https://github.com/sheelasaivenkatareddy"
   },
-  "metrics": [
-    { "label": "Ventures Co-Founded", "value": "2+" },
-    { "label": "Stream Latency", "value": "< 450ms" }
+  "about": [
+    "I'm Sheela Saivenkata Reddy, a builder from Nandyal based in Bengaluru. I care less about technology for its own sake and more about the moment a product genuinely makes someone's day easier.",
+    "At Zwapy Private Limited I lead technology and operations, building a fairer path from campus to career. At Parinayam Connect Private Limited I also lead marketing, helping families find trusted matches on a platform they can rely on.",
+    "Outside work you'll find me at tech summits, hosting campus events, or in a workshop learning something new."
+  ],
+  "values": [
+    {
+      "icon": "users",
+      "title": "People first",
+      "text": "Great products start with listening. I build with people, not just for them."
+    },
+    {
+      "icon": "rocket",
+      "title": "Ship, then polish",
+      "text": "Momentum beats perfection. Put it in front of users, learn, improve."
+    },
+    {
+      "icon": "shield",
+      "title": "Trust by design",
+      "text": "Security and privacy are part of the plan from the very first commit."
+    }
+  ],
+  "nameLines": [
+    "Sheela Saivenkata",
+    "Reddy"
+  ],
+  "title": "CO-FOUNDER • CTO • COO • CMO • EXECUTIVE LEAD",
+  "brandRole": "Co-Founder & CTO",
+  "tagline": "Multi-venture tech executive and full-stack systems engineer. I co-founded <strong>Zwapy Private Limited</strong> and <strong>Parinayam Connect Private Limited</strong>, where I lead technology, operations and growth, and I still write a lot of the code myself.",
+  "facts": [
+    {
+      "label": "Full name",
+      "value": "Sheela Saivenkata Reddy"
+    },
+    {
+      "label": "Based in",
+      "value": "Bengaluru / Nandyal, India"
+    },
+    {
+      "label": "Roles",
+      "value": "Co-Founder · CTO · COO · CMO · Executive Lead"
+    },
+    {
+      "label": "Companies",
+      "value": "Zwapy Private Limited · Parinayam Connect Private Limited"
+    },
+    {
+      "label": "Focus",
+      "value": "Scalable web platforms, real-time AI products, startup operations"
+    }
   ]
 }

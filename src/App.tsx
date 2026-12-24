@@ -1,61 +1,49 @@
-import { useLenis } from "./hooks/useLenis";
-import { useScrollReveal } from "./hooks/useScrollReveal";
-import { useIsMobile } from "./hooks/useIsMobile";
-import { MobileApp } from "./components/mobile/MobileApp";
-import PosterField from "./components/canvas/PosterField";
-import { HeaderHUD } from "./components/common/HeaderHUD";
-import { HeroSection } from "./components/sections/Hero/HeroSection";
-import { ExperienceTimeline } from "./components/sections/Experience/ExperienceTimeline";
-import { SkillsCircuit } from "./components/sections/Skills/SkillsCircuit";
-import { CertificationsWall } from "./components/sections/Certifications/CertificationsWall";
-import { ProjectsBento } from "./components/sections/Projects/ProjectsBento";
-import { FounderTerminal } from "./components/sections/Terminal/FounderTerminal";
-import { GitHubTelemetry } from "./components/sections/Telemetry/GitHubTelemetry";
-import { ContactOutro } from "./components/sections/Contact/ContactOutro";
+import { useCallback, useState } from "react";
+import { useScrollAnimations } from "./hooks/useScrollAnimations";
+import { Preloader } from "./components/Preloader";
+import { Nav } from "./components/Nav";
+import { Hero } from "./components/sections/Hero";
+import { Stats } from "./components/sections/Stats";
+import { About } from "./components/sections/About";
+import { Milestones } from "./components/sections/Milestones";
+import { Ventures } from "./components/sections/Ventures";
+import { Journey } from "./components/sections/Journey";
+import { Moments } from "./components/sections/Moments";
+import { Projects } from "./components/sections/Projects";
+import { Skills } from "./components/sections/Skills";
+import { Recognition } from "./components/sections/Recognition";
+import { Contact } from "./components/sections/Contact";
+import { Footer } from "./components/sections/Footer";
 
 export default function App() {
-  // Phones and small tablets get an app-style shell (tabs + bottom bar) instead of the long page.
-  return useIsMobile() ? <MobileApp /> : <DesktopSite />;
-}
-
-function DesktopSite() {
-  // Initialize Lenis smooth scroll engine
-  useLenis();
-  useScrollReveal();
+  const [ready, setReady] = useState(false);
+  const onLoaded = useCallback(() => setReady(true), []);
+  useScrollAnimations(ready);
 
   return (
-    <div id="site-wrapper">
-      {/* Poster-style halftone + drifting accent blobs (pure CSS, mounts instantly) */}
-      <PosterField />
-
-      {/* Floating Glass Navigation HUD & Top Progress Bar */}
-      <HeaderHUD />
-
-      <main>
-        {/* Hero with Kinetic Skew & Venture Metrics */}
-        <HeroSection />
-
-        {/* Horizontal Scroll-to-Action Experience Timeline */}
-        <ExperienceTimeline />
-
-        {/* Dynamic SVG Path Circuit Skills Matrix */}
-        <SkillsCircuit />
-
-        {/* Certifications, Workshops & Event Gallery */}
-        <CertificationsWall />
-
-        {/* Morphing Bento Grid with Interactive Case Studies */}
-        <ProjectsBento />
-
-        {/* Keyboard-first command shell over the portfolio data */}
-        <FounderTerminal />
-
-        {/* Real-time GitHub & Systems Telemetry */}
-        <GitHubTelemetry />
-
-        {/* Executive Outreach & Perspective Outro */}
-        <ContactOutro />
-      </main>
-    </div>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Preloader onDone={onLoaded} />
+      <div className="ambient" aria-hidden="true" />
+      <div id="app">
+        <Nav />
+        <main id="main">
+          <Hero ready={ready} />
+          <Stats />
+          <About />
+          <Milestones />
+          <Ventures />
+          <Journey ready={ready} />
+          <Moments ready={ready} />
+          <Projects />
+          <Skills />
+          <Recognition />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </>
   );
 }
