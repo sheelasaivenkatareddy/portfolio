@@ -3121,3 +3121,157 @@ button.photo:hover::after,
   font-size: var(--text-xs);
   color: var(--muted);
 }
+
+/* ================= Interactive layer (v7) ================= */
+
+/* Hero constellation canvas */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+  mask-image: linear-gradient(180deg, #000 70%, transparent);
+}
+[data-theme="light"] .hero-particles {
+  opacity: 0.6;
+}
+
+/* Name letters (lifted from JS) */
+.hero-title .char {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Highlight bands are driven by GSAP now */
+.hl-track {
+  animation: none;
+  will-change: transform;
+}
+
+/* Trailing cursor ring */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 600;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out), margin 0.35s var(--ease-out),
+    background 0.35s var(--ease-out), border-color 0.35s var(--ease-out), opacity 0.3s, scale 0.2s;
+}
+.cursor-ring.on {
+  opacity: 0.85;
+}
+.cursor-ring.down {
+  scale: 0.8;
+}
+.cursor-ring span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.25s, transform 0.35s var(--ease-out);
+}
+.cursor-ring[data-state="link"] {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-color: var(--accent-3);
+  background: rgba(168, 85, 247, 0.1);
+}
+.cursor-ring[data-state="view"] {
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+  border-color: transparent;
+  background: var(--grad);
+  box-shadow: 0 10px 30px -8px rgba(168, 85, 247, 0.6);
+  opacity: 1;
+}
+.cursor-ring[data-state="view"] span {
+  opacity: 1;
+  transform: none;
+}
+
+/* Click ripple */
+.btn,
+.filter,
+.icon-btn,
+.social {
+  position: relative;
+  overflow: hidden;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  pointer-events: none;
+  transform: scale(0);
+  animation: ripple 0.7s var(--ease-out) forwards;
+}
+@keyframes ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Nav labels roll up on hover */
+.roll {
+  display: inline-block;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25em;
+  vertical-align: top;
+}
+.roll > span {
+  display: block;
+  transition: transform 0.45s var(--ease-out);
+}
+.roll > span::after {
+  content: attr(data-text);
+  display: block;
+  color: var(--accent);
+}
+.nav-links a:hover .roll > span {
+  transform: translateY(-50%);
+}
+
+/* Theme switch: new theme spreads out in a circle from the toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--tx, 90%) var(--ty, 5%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--tx, 90%) var(--ty, 5%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ring,
+  .hero-particles {
+    display: none;
+  }
+}

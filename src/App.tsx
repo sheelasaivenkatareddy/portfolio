@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { useScrollAnimations } from "./hooks/useScrollAnimations";
 import { useInteractions } from "./hooks/useInteractions";
 import { ScrollTop } from "./components/ScrollTop";
+import { CursorRing } from "./components/CursorRing";
 import { Preloader } from "./components/Preloader";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/sections/Hero";
@@ -37,6 +38,7 @@ export default function App() {
         <span />
       </div>
       <div className="cursor-glow" aria-hidden="true" />
+      <CursorRing />
       <div id="app">
         <Nav />
         <main id="main">
