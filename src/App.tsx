@@ -1,5 +1,7 @@
 import { useCallback, useState } from "react";
 import { useScrollAnimations } from "./hooks/useScrollAnimations";
+import { useInteractions } from "./hooks/useInteractions";
+import { ScrollTop } from "./components/ScrollTop";
 import { Preloader } from "./components/Preloader";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/sections/Hero";
@@ -19,6 +21,7 @@ export default function App() {
   const [ready, setReady] = useState(false);
   const onLoaded = useCallback(() => setReady(true), []);
   useScrollAnimations(ready);
+  useInteractions(ready);
 
   return (
     <>
@@ -43,6 +46,7 @@ export default function App() {
           <Contact />
         </main>
         <Footer />
+        <ScrollTop />
       </div>
     </>
   );

@@ -13,6 +13,26 @@ import { prefersReducedMotion } from "../core/navigate";
  *  - data-scrub             paragraph whose words light up as you read down the page
  * Runs once `ready` is true (after the preloader), and skips everything under reduced motion.
  */
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/_";
+
+/** Letters cycle through random glyphs and settle left to right, like a signal decoding. */
+function decode(el: HTMLElement, text: string) {
+  const start = performance.now();
+  const duration = 650 + text.length * 18;
+  const frame = (now: number) => {
+    const p = Math.min(1, (now - start) / duration);
+    const settled = Math.floor(p * text.length);
+    let out = text.slice(0, settled);
+    for (let i = settled; i < text.length; i++) {
+      out += text[i] === " " ? " " : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+    }
+    el.textContent = out;
+    if (p < 1) requestAnimationFrame(frame);
+    else el.textContent = text;
+  };
+  requestAnimationFrame(frame);
+}
+
 export function useScrollAnimations(ready: boolean) {
   useEffect(() => {
     if (!ready || prefersReducedMotion()) return;
@@ -76,6 +96,28 @@ export function useScrollAnimations(ready: boolean) {
           { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut", clearProps: "clipPath" },
         );
         if (img) tl.from(img, { scale: 1.3, duration: 1.6, ease: "expo.out", clearProps: "transform" }, "<0.2");
+      });
+
+      // Section labels decode as they scroll in
+      gsap.utils.toArray<HTMLElement>(".eyebrow").forEach((el) => {
+        const text = el.textContent || "";
+        if (!text) return;
+        el.setAttribute("aria-label", text);
+        ScrollTrigger.create({ trigger: el, start: "top 92%", once: true, onEnter: () => decode(el, text) });
+      });
+
+      // Chip groups ripple in one after another
+      gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((el) => {
+        gsap.from(el.children, {
+          opacity: 0,
+          y: 12,
+          scale: 0.9,
+          duration: 0.5,
+          ease: "back.out(1.6)",
+          stagger: 0.035,
+          clearProps: "opacity,transform",
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
+        });
       });
 
       // Parallax drift

@@ -25,7 +25,7 @@ export function Stats() {
     <div className="container">
       <div className="stats">
         {STATS.map((s) => (
-          <div className="card stat" key={s.label} data-reveal="up">
+          <div className="card hoverable stat" key={s.label} data-reveal="up" data-tilt="6">
             <div className="stat-value">
               <CountUp value={s.value} duration={1.8} />
               {s.suffix && <sup>{s.suffix}</sup>}

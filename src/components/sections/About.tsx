@@ -55,7 +55,7 @@ export function About() {
           {profile.values.map((v) => {
             const Icon = ICONS[v.icon as keyof typeof ICONS] ?? Users;
             return (
-              <article className="card value" key={v.title} data-reveal="up">
+              <article className="card hoverable value" key={v.title} data-reveal="up" data-tilt="5">
                 <span className="value-icon" aria-hidden="true">
                   <Icon size={20} />
                 </span>

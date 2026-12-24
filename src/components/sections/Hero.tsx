@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ArrowRight, Mail, MapPin } from "lucide-react";
 import profile from "../../data/profile.json";
 import { SplitText } from "../common/SplitText";
+import { CircuitBackdrop } from "../common/CircuitBackdrop";
 import { GithubIcon, LinkedinIcon } from "../common/BrandIcons";
 import { goToSection, prefersReducedMotion } from "../../core/navigate";
 import { useMagnetic } from "../../hooks/useMagnetic";
@@ -13,6 +14,20 @@ export function Hero({ ready }: { ready: boolean }) {
   const primary = useRef<HTMLButtonElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
   const time = useLocalTime(profile.timezone);
+  const roles = profile.title.split("•").map((r) => r.trim());
+  const [role, setRole] = useState(-1);
+
+  // Light up each role in turn once the intro has played.
+  useEffect(() => {
+    if (!ready || prefersReducedMotion()) return;
+    let i = 0;
+    const start = window.setTimeout(() => setRole(0), 1200);
+    const id = window.setInterval(() => setRole((i = (i + 1) % roles.length)), 1800);
+    return () => {
+      window.clearTimeout(start);
+      window.clearInterval(id);
+    };
+  }, [ready, roles.length]);
   useMagnetic(primary, 0.25);
 
   // Build the intro paused so nothing flashes before the preloader lifts.
@@ -45,6 +60,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
   return (
     <section className="hero" id="top" ref={root}>
+      <CircuitBackdrop />
       <div className="container">
         <div className="hero-grid">
           <div className="hero-copy">
@@ -52,8 +68,13 @@ export function Hero({ ready }: { ready: boolean }) {
               <span className="pulse-dot" aria-hidden="true" />
               {profile.status}
             </span>
-            <span className="hero-roles" data-hero="fade">
-              {profile.title}
+            <span className={`hero-roles${role < 0 ? " all" : ""}`} data-hero="fade" aria-label={roles.join(", ")}>
+              {roles.map((r, i) => (
+                <span key={r} aria-hidden="true">
+                  {i > 0 && <i>•</i>}
+                  <b className={i === role ? "on" : undefined}>{r}</b>
+                </span>
+              ))}
             </span>
             <SplitText as="h1" className="hero-title" lines={profile.nameLines} accent={["Reddy"]} scroll={false} />
             <p className="hero-tagline" data-hero="fade" dangerouslySetInnerHTML={{ __html: profile.tagline }} />
@@ -67,7 +88,7 @@ export function Hero({ ready }: { ready: boolean }) {
             </div>
           </div>
 
-          <figure className="photo hero-photo">
+          <figure className="photo hero-photo" data-tilt="7">
             <span className="photo-frame">
               <img
                 src={profile.photo}

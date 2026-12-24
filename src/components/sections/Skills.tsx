@@ -35,7 +35,7 @@ export function Skills() {
                   </span>
                   {cat.name}
                 </h3>
-                <div className="chips">
+                <div className="chips" data-stagger="">
                   {cat.skills.map((s) => (
                     <span className="chip" key={s}>
                       {s}

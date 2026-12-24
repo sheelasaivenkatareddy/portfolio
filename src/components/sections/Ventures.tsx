@@ -41,7 +41,7 @@ export function Ventures() {
                     </li>
                   ))}
                 </ul>
-                <div className="chips">
+                <div className="chips" data-stagger="">
                   {v.techStack.map((t) => (
                     <span className="chip" key={t}>
                       {t}

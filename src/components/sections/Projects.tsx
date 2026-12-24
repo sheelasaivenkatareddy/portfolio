@@ -97,6 +97,7 @@ export function Projects() {
               key={p.id}
               className="card hoverable project"
               data-reveal="up"
+              data-tilt="4"
               onClick={() => setOpen(p)}
               aria-haspopup="dialog"
             >

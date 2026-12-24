@@ -2161,3 +2161,302 @@ fieldset.field {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ================= Motion & interaction layer ================= */
+:root {
+  --spot: rgba(76, 141, 255, 0.11);
+}
+[data-theme="light"] {
+  --spot: rgba(10, 102, 232, 0.07);
+}
+
+/* Cursor spotlight on cards and photos (position set from JS) */
+.card,
+.photo {
+  background-image: radial-gradient(
+    420px circle at var(--mx, -600px) var(--my, -600px),
+    var(--spot),
+    transparent 60%
+  );
+}
+.card.hoverable:hover,
+.photo:hover {
+  border-color: rgba(76, 141, 255, 0.45);
+}
+[data-tilt] {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color var(--t-med), box-shadow var(--t-med);
+}
+[data-tilt]:hover {
+  box-shadow: var(--glow);
+}
+
+/* Shimmering blue accent words */
+.accent-text,
+.serif-accent {
+  background-image: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+  background-size: 200% auto;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Primary button: light sweep on hover */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out);
+}
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+.chip {
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast), transform var(--t-fast);
+}
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Hero: circuit traces, cursor glow, cycling roles */
+.hero {
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--hx, 75%) var(--hy, 30%), rgba(76, 141, 255, 0.1), transparent 65%);
+}
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+.circuit {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.7;
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 60% 45%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse 80% 75% at 60% 45%, #000 30%, transparent 85%);
+}
+.circuit .trace,
+.circuit .pulse {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.circuit .trace {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace-draw 2.2s var(--ease-out) forwards;
+  animation-delay: calc(0.6s + var(--i) * 0.12s);
+}
+.circuit .pulse {
+  stroke: url(#pulse-grad);
+  stroke-width: 2;
+  stroke-dasharray: 0.12 1;
+  stroke-dashoffset: 1.12;
+  opacity: 0;
+  animation: pulse-run 5.5s linear infinite;
+  animation-delay: calc(2.4s + var(--i) * 0.7s);
+}
+.circuit .node {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  animation: node-in 0.6s var(--ease-out) forwards, node-glow 3s ease-in-out infinite;
+  animation-delay: calc(1.6s + var(--i) * 0.15s), calc(2.4s + var(--i) * 0.4s);
+}
+@keyframes trace-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pulse-run {
+  0% {
+    stroke-dashoffset: 1.12;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes node-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes node-glow {
+  0%,
+  100% {
+    filter: none;
+  }
+  50% {
+    filter: drop-shadow(0 0 6px var(--accent));
+  }
+}
+@media (max-width: 900px) {
+  .circuit {
+    opacity: 0.4;
+  }
+}
+
+.hero-roles b {
+  font-weight: inherit;
+  color: var(--muted);
+  transition: color 0.5s var(--ease-out), text-shadow 0.5s var(--ease-out);
+}
+.hero-roles i {
+  margin: 0 0.6em;
+  font-style: normal;
+  color: var(--line-strong);
+}
+.hero-roles.all b,
+.hero-roles b.on {
+  color: var(--accent);
+}
+.hero-roles b.on {
+  text-shadow: 0 0 14px rgba(76, 141, 255, 0.55);
+}
+
+/* Nav: gliding active pill */
+.nav-links {
+  position: relative;
+}
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 34px;
+  margin-top: -17px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.5s var(--ease-out), width 0.5s var(--ease-out), opacity var(--t-fast);
+}
+.nav-links li {
+  position: relative;
+  z-index: 1;
+}
+.nav-links a.active {
+  background: transparent;
+}
+
+/* Timeline: dots light up as you pass them */
+.t-dot {
+  transition: background 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.t-item.is-lit .t-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 0 14px var(--accent);
+}
+.t-item.is-lit .t-when {
+  color: var(--ink);
+}
+.t-when {
+  transition: color 0.4s var(--ease-out);
+}
+.t-card {
+  transition: border-color var(--t-med), transform var(--t-med);
+}
+.t-card:hover {
+  border-color: rgba(76, 141, 255, 0.45);
+  transform: translateX(4px);
+}
+
+/* Floating back-to-top with reading progress ring */
+.scroll-top {
+  position: fixed;
+  right: calc(1.25rem + env(safe-area-inset-right));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(16px) scale(0.85);
+  pointer-events: none;
+  transition: opacity var(--t-med), transform var(--t-med) var(--ease-out), color var(--t-fast);
+}
+.scroll-top.show {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.scroll-top:hover {
+  color: var(--accent);
+}
+.scroll-top svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.scroll-top circle {
+  fill: none;
+  stroke-width: 2.5;
+}
+.scroll-top .track {
+  stroke: var(--line);
+}
+.scroll-top .bar {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+.scroll-top > svg + svg {
+  position: static;
+  transform: none;
+  transition: transform var(--t-fast);
+}
+.scroll-top:hover > svg + svg {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circuit .pulse {
+    display: none;
+  }
+  .circuit .trace,
+  .circuit .node {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .accent-text,
+  .serif-accent {
+    animation: none;
+  }
+}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import profile from "../data/profile.json";
@@ -15,6 +15,29 @@ export function Nav() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "dark");
   const progress = useRef<HTMLDivElement>(null);
   const cta = useRef<HTMLButtonElement>(null);
+  const links = useRef<HTMLUListElement>(null);
+  const indicator = useRef<HTMLSpanElement>(null);
+
+  // A pill glides under the link of the section in view.
+  useLayoutEffect(() => {
+    const place = () => {
+      const pill = indicator.current;
+      const link = links.current?.querySelector<HTMLElement>("a.active");
+      if (!pill) return;
+      if (!link) {
+        pill.style.opacity = "0";
+        return;
+      }
+      pill.style.opacity = "1";
+      pill.style.width = `${link.offsetWidth}px`;
+      // The link sits inside a positioned <li>, so measure from the list item.
+      const left = (link.parentElement?.offsetLeft ?? 0) + link.offsetLeft;
+      pill.style.transform = `translateX(${left}px)`;
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [active]);
   useMagnetic(cta, 0.25);
 
   // Scroll state: glass background, hide-on-scroll-down, progress bar.
@@ -101,7 +124,8 @@ export function Nav() {
               </span>
             </a>
 
-            <ul className="nav-links">
+            <ul className="nav-links" ref={links}>
+              <span className="nav-indicator" ref={indicator} aria-hidden="true" />
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
                   <a
