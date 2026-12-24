@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import gsap from "gsap";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import profile from "../data/profile.json";
@@ -87,9 +87,21 @@ export function Nav() {
     };
   }, [menuOpen]);
 
-  const toggleTheme = () => {
+  const toggleTheme = (e: ReactMouseEvent<HTMLButtonElement>) => {
     const next = theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
+    const apply = () => {
+      document.documentElement.dataset.theme = next;
+    };
+    // Where supported, the new theme spreads out in a circle from the button.
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const r = e.currentTarget.getBoundingClientRect();
+      document.documentElement.style.setProperty("--tx", `${r.left + r.width / 2}px`);
+      document.documentElement.style.setProperty("--ty", `${r.top + r.height / 2}px`);
+      doc.startViewTransition(apply);
+    } else {
+      apply();
+    }
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#070a13" : "#f5f5f7");
     localStorage.setItem("ssr-theme", next);
     setTheme(next);
@@ -137,7 +149,9 @@ export function Nav() {
                       go(item.id);
                     }}
                   >
-                    {item.label}
+                    <span className="roll">
+                      <span data-text={item.label}>{item.label}</span>
+                    </span>
                   </a>
                 </li>
               ))}
