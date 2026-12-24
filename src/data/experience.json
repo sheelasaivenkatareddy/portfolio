@@ -11,10 +11,18 @@
     "highlights": [
       "Own the technical architecture and product roadmap end to end, and still write a lot of the front-end myself (Next.js, React, Tailwind).",
       "Run day-to-day operations and sprint planning, and build the placement pipeline that links universities to hiring partners.",
+      "Signed a collaboration agreement with Creagenix Academy and other partner companies to widen opportunities for students.",
       "Built skill-verification and applicant-screening tools so students get noticed for real ability, not just a CV.",
       "Brought the community together in person, hosting events like the Zwapy Fun Fest."
     ],
-    "techStack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Firebase"]
+    "techStack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "Firebase"
+    ]
   },
   {
     "id": "parinayam",
@@ -30,6 +38,13 @@
       "Lead go-to-market as CMO: brand, positioning and the channels that bring families to the platform.",
       "Designed privacy-first sign-in and real-time chat so conversations stay safe and instant."
     ],
-    "techStack": ["Next.js", "Node.js", "Express", "PostgreSQL", "WebSockets", "Brand & GTM"]
+    "techStack": [
+      "Next.js",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "WebSockets",
+      "Brand & GTM"
+    ]
   }
 ]
