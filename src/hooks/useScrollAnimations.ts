@@ -52,7 +52,7 @@ export function useScrollAnimations(ready: boolean) {
 
       // Fade-ups and pops, batched so neighbours stagger together
       const ups = gsap.utils.toArray<HTMLElement>("[data-reveal='up']");
-      gsap.set(ups, { opacity: 0, y: 40 });
+      gsap.set(ups, { opacity: 0, y: 40, filter: "blur(8px)" });
       ScrollTrigger.batch(ups, {
         start: "top 90%",
         once: true,
@@ -60,11 +60,12 @@ export function useScrollAnimations(ready: boolean) {
           gsap.to(batch, {
             opacity: 1,
             y: 0,
+            filter: "blur(0px)",
             duration: 1,
             ease: "expo.out",
             stagger: 0.09,
             overwrite: true,
-            clearProps: "transform,opacity",
+            clearProps: "transform,opacity,filter",
           }),
       });
 

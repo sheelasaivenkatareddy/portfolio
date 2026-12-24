@@ -6,6 +6,7 @@ import { Preloader } from "./components/Preloader";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/sections/Hero";
 import { Stats } from "./components/sections/Stats";
+import { Highlights } from "./components/sections/Highlights";
 import { About } from "./components/sections/About";
 import { Milestones } from "./components/sections/Milestones";
 import { Ventures } from "./components/sections/Ventures";
@@ -29,11 +30,17 @@ export default function App() {
         Skip to content
       </a>
       <Preloader onDone={onLoaded} />
-      <div className="ambient" aria-hidden="true" />
+      <div className="aurora" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="cursor-glow" aria-hidden="true" />
       <div id="app">
         <Nav />
         <main id="main">
           <Hero ready={ready} />
+          <Highlights />
           <Stats />
           <About />
           <Milestones />
