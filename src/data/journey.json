@@ -1,0 +1,45 @@
+[
+  {
+    "when": "Nov 2024",
+    "title": "Planting the first seed",
+    "text": "Joined the Green Gift plantation drive with Presidency University's Environmental Cell. Small act, big reminder: build things that outlast you.",
+    "tag": "Community"
+  },
+  {
+    "when": "Jun 2025",
+    "title": "Going deep on AI",
+    "text": "Hands-on AI workshops with be10x and Google Workspace, learning to ship faster with generative AI in real workflows.",
+    "tag": "Learning"
+  },
+  {
+    "when": "Sep 2025",
+    "title": "Thinking like a defender",
+    "text": "A cybersecurity and digital forensics workshop with Paytm's security team changed how I design every login and every database.",
+    "tag": "Security"
+  },
+  {
+    "when": "Feb 2026",
+    "title": "Prototyping for Bharat",
+    "text": "Recognised at IndiAignite (RVITM) for an AI prototype tackling India's self-reliance challenges.",
+    "tag": "Recognition"
+  },
+  {
+    "when": "Apr 2026",
+    "title": "AWS Summit & InnovateX 4.0",
+    "text": "Walked the AWS Summit floor in Bengaluru, then built and demoed an AI project at InnovateX 4.0's 'Build with AI' track.",
+    "tag": "Events"
+  },
+  {
+    "when": "2026",
+    "title": "Two companies, made official",
+    "text": "Co-founded and incorporated Zwapy Private Limited and Parinayam Connect Private Limited, and took 2nd prize at Startup Safari 2.0.",
+    "tag": "Milestone",
+    "highlight": true
+  },
+  {
+    "when": "Nov 2026",
+    "title": "Bengaluru Tech Summit",
+    "text": "Three days at BIEC among robots, researchers and founders. Came back with a notebook full of ideas for both ventures.",
+    "tag": "Events"
+  }
+]

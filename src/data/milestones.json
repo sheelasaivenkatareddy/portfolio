@@ -1,0 +1,42 @@
+[
+  {
+    "id": "parinayam",
+    "company": "Parinayam Connect Private Limited",
+    "short": "Parinayam Connect",
+    "place": "Presidency Launchpad, Bengaluru",
+    "year": "2026",
+    "headline": "Parinayam Connect is now official.",
+    "story": "Parinayam Connect started with a simple question: how can families find people they can genuinely trust? On signing day at Presidency Launchpad, with our mentors beside us, it became a registered company. Both photos are from that day.",
+    "photos": [
+      {
+        "src": "/images/moments/parinayam-agreement-02.jpg",
+        "title": "Agreement signing with mentors",
+        "detail": "Presidency Launchpad, Bengaluru · 2026",
+        "focus": "center 35%"
+      },
+      {
+        "src": "/images/moments/parinayam-agreement-01.jpg",
+        "title": "Handing over the signed agreement",
+        "detail": "Same day, in the Launchpad meeting room",
+        "focus": "center"
+      }
+    ]
+  },
+  {
+    "id": "zwapy",
+    "company": "Zwapy Private Limited",
+    "short": "Zwapy",
+    "place": "Bengaluru",
+    "year": "2026",
+    "headline": "Zwapy, from an idea to a company.",
+    "story": "Zwapy began in a small office with friends who believed students deserve a fairer path from campus to career. This photo is the moment we signed the Zwapy Private Limited agreement as co-founders.",
+    "photos": [
+      {
+        "src": "/images/moments/zwapy-agreement-01.jpg",
+        "title": "Signing the Zwapy Private Limited agreement",
+        "detail": "With the co-founders · Bengaluru · 2026",
+        "focus": "center 42%"
+      }
+    ]
+  }
+]
