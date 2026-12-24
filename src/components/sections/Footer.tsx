@@ -1,9 +1,13 @@
+import { useRef } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { useMagnetic } from "../../hooks/useMagnetic";
 import profile from "../../data/profile.json";
 import { goToSection } from "../../core/navigate";
 import { NAV_ITEMS } from "../../core/navItems";
 
 export function Footer() {
+  const cta = useRef<HTMLButtonElement>(null);
+  useMagnetic(cta, 0.25);
   return (
     <footer className="footer">
       <div className="container">
@@ -12,7 +16,7 @@ export function Footer() {
             <p className="footer-name">{profile.name}</p>
             <p className="footer-role">{profile.title}</p>
           </div>
-          <button className="btn btn-primary" onClick={() => goToSection("contact")}>
+          <button ref={cta} className="btn btn-primary" onClick={() => goToSection("contact")}>
             Start a conversation <ArrowUpRight size={18} />
           </button>
         </div>

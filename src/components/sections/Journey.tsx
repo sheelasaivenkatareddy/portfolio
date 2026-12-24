@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import journey from "../../data/journey.json";
 import { SplitText } from "../common/SplitText";
 import { prefersReducedMotion } from "../../core/navigate";
@@ -19,11 +20,18 @@ export function Journey({ ready }: { ready: boolean }) {
         scrollTrigger: { trigger: el, start: "top 70%", end: "bottom 70%", scrub: 0.6 },
       });
       gsap.utils.toArray<HTMLElement>(".t-item").forEach((item) => {
+        ScrollTrigger.create({
+          trigger: item,
+          start: "top 65%",
+          onEnter: () => item.classList.add("is-lit"),
+          onLeaveBack: () => item.classList.remove("is-lit"),
+        });
         gsap.from(item.querySelector(".t-card"), {
           opacity: 0,
           x: 32,
           duration: 0.9,
           ease: "expo.out",
+          clearProps: "opacity,transform",
           scrollTrigger: { trigger: item, start: "top 88%", once: true },
         });
         gsap.from(item.querySelector(".t-dot"), {

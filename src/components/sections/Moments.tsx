@@ -1,11 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Flip } from "gsap/Flip";
 import gallery from "../../data/gallery.json";
 import { SplitText } from "../common/SplitText";
 import { Photo } from "../common/Photo";
 import { Lightbox } from "../common/Lightbox";
 import { prefersReducedMotion } from "../../core/navigate";
+
+gsap.registerPlugin(Flip);
 
 const ALL = "all";
 const labelOf = (id: string) => gallery.categories.find((c) => c.id === id)?.label ?? id;
@@ -15,6 +18,7 @@ export function Moments({ ready }: { ready: boolean }) {
   const [filter, setFilter] = useState(ALL);
   const [open, setOpen] = useState<number | null>(null);
   const grid = useRef<HTMLDivElement>(null);
+  const flipState = useRef<Flip.FlipState | null>(null);
 
   const photos = useMemo(
     () => (filter === ALL ? gallery.photos : gallery.photos.filter((p) => p.category === filter)),
@@ -22,7 +26,7 @@ export function Moments({ ready }: { ready: boolean }) {
   );
   const items = photos.map((p) => ({ src: p.image, title: p.title, caption: `${p.detail} · ${p.place} · ${p.date}` }));
 
-  // Photos rise in as they scroll into view; changing the filter replays it for the new set.
+  // Photos rise in as they first scroll into view.
   useEffect(() => {
     const el = grid.current;
     if (!el || !ready || prefersReducedMotion()) return;
@@ -37,7 +41,35 @@ export function Moments({ ready }: { ready: boolean }) {
         gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out", stagger: 0.07, clearProps: "opacity,transform" }),
     });
     return () => triggers.forEach((t) => t.kill());
-  }, [filter, ready]);
+    // Only on first reveal; filter changes animate with Flip below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
+
+  // Remember where every photo is, then switch the filter.
+  const changeFilter = (id: string) => {
+    if (id === filter) return;
+    if (grid.current && !prefersReducedMotion()) flipState.current = Flip.getState(grid.current.children);
+    setFilter(id);
+  };
+
+  // After the new set renders, glide photos from their old spots to the new ones.
+  useLayoutEffect(() => {
+    const state = flipState.current;
+    const el = grid.current;
+    if (!state || !el) return;
+    flipState.current = null;
+    const cards = Array.from(el.children);
+    gsap.set(cards, { clearProps: "opacity,transform" });
+    Flip.from(state, {
+      targets: cards,
+      duration: 0.7,
+      ease: "power3.inOut",
+      stagger: 0.025,
+      absolute: true,
+      onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out", delay: 0.15 }),
+      onComplete: () => ScrollTrigger.refresh(),
+    });
+  }, [filter]);
 
   const counts = (id: string) =>
     id === ALL ? gallery.photos.length : gallery.photos.filter((p) => p.category === id).length;
@@ -63,7 +95,7 @@ export function Moments({ ready }: { ready: boolean }) {
               key={c.id}
               className={`filter${filter === c.id ? " active" : ""}`}
               aria-pressed={filter === c.id}
-              onClick={() => setFilter(c.id)}
+              onClick={() => changeFilter(c.id)}
             >
               {c.label}
               <small>{counts(c.id)}</small>
