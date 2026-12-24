@@ -30,7 +30,8 @@
       "detail": "With mentors at Presidency Launchpad",
       "place": "Presidency Launchpad, Bengaluru",
       "date": "2026",
-      "focus": "center 40%"
+      "focus": "center 40%",
+      "shape": "wide"
     },
     {
       "id": "parinayam-agreement-01",
@@ -40,17 +41,19 @@
       "detail": "Second photo from the same signing day",
       "place": "Presidency Launchpad, Bengaluru",
       "date": "2026",
-      "focus": "center"
+      "focus": "center",
+      "shape": "full"
     },
     {
       "id": "zwapy-agreement-01",
       "image": "/images/moments/zwapy-agreement-01.jpg",
       "category": "milestones",
-      "title": "Zwapy Private Limited: agreement signed with the co-founders",
-      "detail": "The founding team with the signed agreement",
+      "title": "Zwapy Private Limited × Creagenix Academy: collaboration agreement",
+      "detail": "Signing the collaboration with Creagenix Academy and partner companies",
       "place": "Bengaluru",
       "date": "2026",
-      "focus": "center 40%"
+      "focus": "center 40%",
+      "shape": "tall"
     },
     {
       "id": "bengaluru-tech-summit-01",
@@ -60,7 +63,8 @@
       "detail": "At the main event backdrop",
       "place": "BIEC, Bengaluru",
       "date": "Nov 2026",
-      "focus": "center 55%"
+      "focus": "center 55%",
+      "shape": "wide"
     },
     {
       "id": "bengaluru-tech-summit-02",
@@ -70,7 +74,8 @@
       "detail": "Robotics expo floor, Bengaluru Tech Summit 2026",
       "place": "BIEC, Bengaluru",
       "date": "Nov 2026",
-      "focus": "center 25%"
+      "focus": "center 25%",
+      "shape": "tall"
     },
     {
       "id": "zwapy-fun-fest-01",
@@ -80,7 +85,8 @@
       "detail": "At the Zwapy Fun Fest",
       "place": "Bengaluru",
       "date": "2026",
-      "focus": "center 70%"
+      "focus": "center 70%",
+      "shape": "tall"
     },
     {
       "id": "zwapy-fun-fest-02",
@@ -90,7 +96,8 @@
       "detail": "At the Zwapy Fun Fest",
       "place": "Bengaluru",
       "date": "2026",
-      "focus": "center 55%"
+      "focus": "center 55%",
+      "shape": "tall"
     },
     {
       "id": "aws-summit-01",
@@ -100,7 +107,8 @@
       "detail": "At the AWS entrance installation",
       "place": "Whitefield, Bengaluru",
       "date": "Apr 2026",
-      "focus": "center 60%"
+      "focus": "center 60%",
+      "shape": "tall"
     },
     {
       "id": "aws-summit-02",
@@ -110,7 +118,8 @@
       "detail": "At the AWS Summit Bengaluru stage wall",
       "place": "Whitefield, Bengaluru",
       "date": "Apr 2026",
-      "focus": "center 40%"
+      "focus": "center 40%",
+      "shape": "tall"
     },
     {
       "id": "aws-summit-03",
@@ -120,7 +129,8 @@
       "detail": "At AWS Summit Bengaluru 2026",
       "place": "Whitefield, Bengaluru",
       "date": "Apr 2026",
-      "focus": "center 55%"
+      "focus": "center 55%",
+      "shape": "tall"
     },
     {
       "id": "startup-safari-01",
@@ -130,7 +140,8 @@
       "detail": "All participating teams on stage",
       "place": "Presidency University, Bengaluru",
       "date": "2026",
-      "focus": "center"
+      "focus": "center",
+      "shape": "wide"
     },
     {
       "id": "startup-safari-02",
@@ -140,7 +151,8 @@
       "detail": "At Startup Safari 2.0",
       "place": "Presidency University, Bengaluru",
       "date": "2026",
-      "focus": "center 60%"
+      "focus": "center 60%",
+      "shape": "wide"
     },
     {
       "id": "startup-safari-03",
@@ -150,7 +162,8 @@
       "detail": "Signing in on the day of the event",
       "place": "Presidency University, Bengaluru",
       "date": "2026",
-      "focus": "center 45%"
+      "focus": "center 45%",
+      "shape": "tall"
     }
   ]
 }

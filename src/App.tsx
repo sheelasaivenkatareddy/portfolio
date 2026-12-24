@@ -16,6 +16,7 @@ import { Projects } from "./components/sections/Projects";
 import { Skills } from "./components/sections/Skills";
 import { Recognition } from "./components/sections/Recognition";
 import { Contact } from "./components/sections/Contact";
+import { CtaBand } from "./components/sections/CtaBand";
 import { Footer } from "./components/sections/Footer";
 
 export default function App() {
@@ -43,13 +44,14 @@ export default function App() {
           <Highlights />
           <Stats />
           <About />
-          <Milestones />
+          <Milestones ready={ready} />
           <Ventures />
           <Journey ready={ready} />
           <Moments ready={ready} />
           <Projects />
           <Skills />
           <Recognition />
+          <CtaBand ready={ready} />
           <Contact />
         </main>
         <Footer />

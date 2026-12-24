@@ -110,6 +110,16 @@ export function Projects() {
                 <span className="sub">{p.subtitle}</span>
               </span>
               <span className="desc">{p.description}</span>
+              {(i % 4 === 0 || i % 4 === 3) && (
+                <span className="project-stats">
+                  {p.stats.map((st) => (
+                    <span key={st.label}>
+                      <strong>{st.val}</strong>
+                      <small>{st.label}</small>
+                    </span>
+                  ))}
+                </span>
+              )}
               <span className="chips">
                 {p.tech.slice(0, 4).map((t) => (
                   <span className="chip" key={t}>

@@ -3,6 +3,7 @@ import { Sparkle } from "lucide-react";
 const ROW_ONE = [
   "Zwapy Private Limited",
   "Parinayam Connect Private Limited",
+  "Zwapy × Creagenix Academy",
   "Bengaluru Tech Summit 2026",
   "AWS Summit Bengaluru 2026",
   "Startup Safari 2.0 · 2nd Prize",

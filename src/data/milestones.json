@@ -6,7 +6,7 @@
     "place": "Presidency Launchpad, Bengaluru",
     "year": "2026",
     "headline": "Parinayam Connect is now official.",
-    "story": "Parinayam Connect started with a simple question: how can families find people they can genuinely trust? On signing day at Presidency Launchpad, with our mentors beside us, it became a registered company. Both photos are from that day.",
+    "story": "Parinayam Connect started with a simple question: how can families find people they can genuinely trust? On signing day at Presidency Launchpad, with our mentors beside us, we signed the agreement for Parinayam Connect Private Limited. Both photos are from that day.",
     "photos": [
       {
         "src": "/images/moments/parinayam-agreement-02.jpg",
@@ -20,23 +20,25 @@
         "detail": "Second photo from the same signing day",
         "focus": "center"
       }
-    ]
+    ],
+    "badge": "Agreement signed"
   },
   {
     "id": "zwapy",
-    "company": "Zwapy Private Limited",
-    "short": "Zwapy",
+    "company": "Zwapy Private Limited × Creagenix Academy",
+    "short": "Zwapy × Creagenix",
     "place": "Bengaluru",
     "year": "2026",
-    "headline": "Zwapy, from an idea to a company.",
-    "story": "Zwapy began in a small office with friends who believed students deserve a fairer path from campus to career. This photo is the moment we signed the Zwapy Private Limited agreement as co-founders.",
+    "headline": "Zwapy partners with Creagenix Academy.",
+    "story": "Zwapy Private Limited, the career platform I co-founded, signed a collaboration agreement with Creagenix Academy and other partner companies. Together we are working to give students a fairer path from campus to career. This photo is from the signing.",
     "photos": [
       {
         "src": "/images/moments/zwapy-agreement-01.jpg",
-        "title": "Signing the Zwapy Private Limited agreement",
-        "detail": "With the co-founders · Bengaluru · 2026",
+        "title": "Collaboration agreement: Zwapy × Creagenix Academy",
+        "detail": "With Creagenix Academy and partner companies · Bengaluru · 2026",
         "focus": "center 42%"
       }
-    ]
+    ],
+    "badge": "Collaboration"
   }
 ]

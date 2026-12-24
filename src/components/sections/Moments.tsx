@@ -112,6 +112,7 @@ export function Moments({ ready }: { ready: boolean }) {
               detail={`${p.place} · ${p.date}`}
               focus={p.focus}
               tag={labelOf(p.category)}
+              className={`g-${p.shape}`}
               onOpen={() => setOpen(i)}
             />
           ))}

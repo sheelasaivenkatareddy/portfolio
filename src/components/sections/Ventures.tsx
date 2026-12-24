@@ -20,7 +20,7 @@ export function Ventures() {
           {experience.map((v) => (
             <article className="card hoverable venture" key={v.id} data-reveal="up">
               <div className="venture-cover">
-                <img src={v.cover} alt="" loading="lazy" decoding="async" />
+                <img src={v.cover} alt="" loading="lazy" decoding="async" data-parallax="-0.12" />
                 <span className="v-type">{v.ventureType}</span>
               </div>
               <div className="venture-body">

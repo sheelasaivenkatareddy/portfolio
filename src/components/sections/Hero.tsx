@@ -49,6 +49,12 @@ export function Hero({ ready }: { ready: boolean }) {
         .from(".hero-ring", { opacity: 0, scale: 0.85, duration: 1.4 }, 0.4)
         .from(".float-card", { opacity: 0, y: 30, scale: 0.8, duration: 1, ease: "back.out(1.7)", stagger: 0.18 }, 1)
         .from(".contact-strip > *", { opacity: 0, y: 16, duration: 0.8, stagger: 0.06 }, 0.6);
+
+      // Scrolling past the hero: copy drifts up and fades, the photo recedes more slowly.
+      const out = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+      gsap.to(".hero-copy", { yPercent: -18, opacity: 0.15, ease: "none", scrollTrigger: out });
+      gsap.to(".hero-visual", { yPercent: -8, scale: 0.94, ease: "none", scrollTrigger: out });
+      gsap.to(".circuit", { yPercent: 20, ease: "none", scrollTrigger: out });
     }, root);
     return () => {
       ctx.revert();
