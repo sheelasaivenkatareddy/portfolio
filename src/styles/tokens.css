@@ -1,20 +1,26 @@
-/* Design tokens: Apple-style dark minimalism (default) with a matching light theme.
-   Dark palette follows the brief: charcoal #0B0F17, silver borders #262C36, electric-blue accents. */
+/* Design tokens: deep-midnight dark theme (default) with a blue → violet → cyan accent
+   gradient, plus a matching light theme. */
 :root {
-  --bg: #0b0f17;
-  --bg-alt: #0e131d;
-  --surface: #111722;
-  --surface-2: #151c28;
-  --ink: #f3f5f8;
-  --ink-2: #c4cad4;
-  --muted: #8b95a5;
-  --line: #262c36;
-  --line-strong: #353d4a;
+  --bg: #070a13;
+  --bg-alt: #0b101d;
+  --surface: rgba(15, 21, 38, 0.78);
+  --surface-solid: #0f1526;
+  --surface-2: #141c31;
+  --ink: #f5f7fb;
+  --ink-2: #c8cfdf;
+  --muted: #8a94ab;
+  --line: #1f2840;
+  --line-strong: #2e3a58;
 
-  --accent: #4c8dff;
-  --accent-2: #8ab4ff;
-  --accent-hover: #6ba1ff;
-  --accent-soft: rgba(76, 141, 255, 0.12);
+  --accent: #5b8cff;
+  --accent-2: #22d3ee;
+  --accent-3: #a855f7;
+  --accent-hover: #7aa2ff;
+  --accent-soft: rgba(91, 140, 255, 0.14);
+  --grad: linear-gradient(120deg, #5b8cff 0%, #a855f7 50%, #22d3ee 100%);
+  --aurora-1: rgba(91, 140, 255, 0.32);
+  --aurora-2: rgba(168, 85, 247, 0.26);
+  --aurora-3: rgba(34, 211, 238, 0.18);
   --accent-ink: #ffffff;
   --success: #34d399;
   --gold: #e3b341;
@@ -22,7 +28,8 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 30px 70px rgba(0, 0, 0, 0.5);
-  --glow: 0 0 0 1px rgba(76, 141, 255, 0.35), 0 12px 40px rgba(76, 141, 255, 0.15);
+  --glow: 0 0 0 1px rgba(91, 140, 255, 0.3), 0 18px 50px -10px rgba(91, 140, 255, 0.35),
+    0 10px 40px -20px rgba(168, 85, 247, 0.5);
 
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
@@ -54,27 +61,34 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #f5f5f7;
-  --bg-alt: #ededf0;
-  --surface: #ffffff;
-  --surface-2: #fafafc;
+  --bg: #f6f7fb;
+  --bg-alt: #eceef5;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #ffffff;
+  --surface-2: #f7f8fc;
   --ink: #111318;
   --ink-2: #3e4451;
   --muted: #6b7280;
   --line: #e1e4ea;
   --line-strong: #cdd1d8;
 
-  --accent: #0a66e8;
-  --accent-2: #4f8cff;
-  --accent-hover: #0050c8;
-  --accent-soft: rgba(10, 102, 232, 0.08);
+  --accent: #2563eb;
+  --accent-2: #0891b2;
+  --accent-3: #7c3aed;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.09);
+  --grad: linear-gradient(120deg, #2563eb 0%, #7c3aed 50%, #0891b2 100%);
+  --aurora-1: rgba(37, 99, 235, 0.16);
+  --aurora-2: rgba(124, 58, 237, 0.13);
+  --aurora-3: rgba(8, 145, 178, 0.12);
   --success: #059669;
   --gold: #b7791f;
 
   --shadow-sm: 0 1px 2px rgba(17, 19, 24, 0.05);
   --shadow-md: 0 8px 24px rgba(17, 19, 24, 0.07);
   --shadow-lg: 0 24px 60px rgba(17, 19, 24, 0.12);
-  --glow: 0 0 0 1px rgba(10, 102, 232, 0.3), 0 12px 32px rgba(10, 102, 232, 0.12);
+  --glow: 0 0 0 1px rgba(37, 99, 235, 0.25), 0 18px 40px -12px rgba(37, 99, 235, 0.25),
+    0 10px 30px -18px rgba(124, 58, 237, 0.35);
 
   color-scheme: light;
 }

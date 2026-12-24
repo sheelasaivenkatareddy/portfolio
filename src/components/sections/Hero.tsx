@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ArrowRight, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Building2, Mail, MapPin, Trophy } from "lucide-react";
 import profile from "../../data/profile.json";
 import { SplitText } from "../common/SplitText";
 import { CircuitBackdrop } from "../common/CircuitBackdrop";
@@ -46,6 +46,8 @@ export function Hero({ ready }: { ready: boolean }) {
         )
         .from(".hero-photo img", { scale: 1.25, duration: 1.8 }, 0.2)
         .from(".hero-photo .photo-caption", { opacity: 0, y: 10, duration: 0.8 }, 0.9)
+        .from(".hero-ring", { opacity: 0, scale: 0.85, duration: 1.4 }, 0.4)
+        .from(".float-card", { opacity: 0, y: 30, scale: 0.8, duration: 1, ease: "back.out(1.7)", stagger: 0.18 }, 1)
         .from(".contact-strip > *", { opacity: 0, y: 16, duration: 0.8, stagger: 0.06 }, 0.6);
     }, root);
     return () => {
@@ -88,6 +90,8 @@ export function Hero({ ready }: { ready: boolean }) {
             </div>
           </div>
 
+          <div className="hero-visual">
+          <span className="hero-ring" aria-hidden="true" />
           <figure className="photo hero-photo" data-tilt="7">
             <span className="photo-frame">
               <img
@@ -108,6 +112,25 @@ export function Hero({ ready }: { ready: boolean }) {
               </em>
             </figcaption>
           </figure>
+          <div className="float-card fc-a">
+            <span className="fc-icon">
+              <Building2 size={18} />
+            </span>
+            <span>
+              <strong>2 companies</strong>
+              <small>Co-founded in 2026</small>
+            </span>
+          </div>
+          <div className="float-card fc-b">
+            <span className="fc-icon gold">
+              <Trophy size={18} />
+            </span>
+            <span>
+              <strong>2nd Prize</strong>
+              <small>Startup Safari 2.0</small>
+            </span>
+          </div>
+          </div>
         </div>
 
         <div className="contact-strip">

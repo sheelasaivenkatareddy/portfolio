@@ -90,7 +90,7 @@ export function Nav() {
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#0b0f17" : "#f5f5f7");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#070a13" : "#f5f5f7");
     localStorage.setItem("ssr-theme", next);
     setTheme(next);
   };

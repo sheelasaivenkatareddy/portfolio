@@ -18,7 +18,10 @@ export function useInteractions(ready: boolean) {
     // Spotlight: one listener for the whole page.
     let lit: HTMLElement | null = null;
     const hero = document.querySelector<HTMLElement>(".hero");
+    const root = document.documentElement;
     const onMove = (e: PointerEvent) => {
+      root.style.setProperty("--cx", `${e.clientX}px`);
+      root.style.setProperty("--cy", `${e.clientY}px`);
       const target = (e.target as Element | null)?.closest?.<HTMLElement>(".card, .photo") ?? null;
       if (lit && lit !== target) {
         lit.style.setProperty("--mx", OFF);
