@@ -1,17 +1,14 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./styles/index.css";
+import "./styles/site.css";
 import App from "./App.tsx";
 import { initScrollEngine } from "./core/TickerBridge";
 
-// Dark (the brand look) unless the visitor picked light before.
-const savedTheme = localStorage.getItem("ssr-theme");
-document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
-if (savedTheme === "light") {
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#f5f5f7");
-}
+// The page starts on paper; useMotion switches the tone as dark sections take the screen.
+document.body.dataset.tone = "light";
+localStorage.removeItem("ssr-theme");
 
-// Smooth scrolling starts before React renders so the preloader can pause it.
+// Smooth scrolling starts before React renders so the loader can pause it.
 initScrollEngine();
 
 createRoot(document.getElementById("root")!).render(
