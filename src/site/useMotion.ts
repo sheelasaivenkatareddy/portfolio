@@ -133,6 +133,60 @@ export function useMotion(ready: boolean) {
       });
     });
 
+    // Photos lean slightly when the page is scrolled fast, then settle.
+    if (!reduce) {
+      const frames = gsap.utils.toArray<HTMLElement>(".frame, .g-frame");
+      if (frames.length) {
+        const setSkew = gsap.quickSetter(frames, "skewY", "deg");
+        const proxy = { skew: 0 };
+        const st = ScrollTrigger.create({
+          onUpdate: (self) => {
+            const skew = gsap.utils.clamp(-5, 5, self.getVelocity() / -350);
+            if (Math.abs(skew) > Math.abs(proxy.skew)) {
+              proxy.skew = skew;
+              gsap.to(proxy, { skew: 0, duration: 0.8, ease: "power3", overwrite: true, onUpdate: () => setSkew(proxy.skew) });
+            }
+          },
+        });
+        cleanups.push(() => st.kill());
+      }
+    }
+
+    if (!reduce && finePointer()) {
+      // 3D tilt toward the pointer.
+      document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
+        gsap.set(el, { transformPerspective: 900 });
+        const rx = gsap.quickTo(el, "rotationX", { duration: 0.6, ease: "power3" });
+        const ry = gsap.quickTo(el, "rotationY", { duration: 0.6, ease: "power3" });
+        const move = (e: MouseEvent) => {
+          const r = el.getBoundingClientRect();
+          ry(((e.clientX - r.left) / r.width - 0.5) * 10);
+          rx(((e.clientY - r.top) / r.height - 0.5) * -10);
+        };
+        const leave = () => {
+          rx(0);
+          ry(0);
+        };
+        el.addEventListener("mousemove", move);
+        el.addEventListener("mouseleave", leave);
+        cleanups.push(() => {
+          el.removeEventListener("mousemove", move);
+          el.removeEventListener("mouseleave", leave);
+        });
+      });
+
+      // Glass panels glow where the pointer is.
+      const glow = (e: PointerEvent) => {
+        const el = (e.target as HTMLElement).closest?.<HTMLElement>(".glass");
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        el.style.setProperty("--my", `${e.clientY - r.top}px`);
+      };
+      document.addEventListener("pointermove", glow, { passive: true });
+      cleanups.push(() => document.removeEventListener("pointermove", glow));
+    }
+
     // Magnetic buttons (desktop pointers only).
     if (!reduce && finePointer()) {
       document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {

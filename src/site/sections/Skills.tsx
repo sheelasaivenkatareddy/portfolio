@@ -17,7 +17,7 @@ export function Skills() {
 
         <div className="sk-list">
           {skills.categories.map((c, i) => (
-            <div className="sk-row" key={c.id} data-reveal="">
+            <div className="sk-row glass" key={c.id} data-reveal="">
               <span className="sk-n">0{i + 1}</span>
               <h3>{c.name}</h3>
               <ul>

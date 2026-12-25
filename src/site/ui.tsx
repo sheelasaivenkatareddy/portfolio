@@ -102,7 +102,7 @@ export function Pic({
     />
   );
   return (
-    <figure className={`pic ${className}`}>
+    <figure className={`pic ${className}`} data-tilt="">
       {onOpen ? (
         <button className={`frame ${ratio}`} data-clip="" data-cursor="View" onClick={onOpen} aria-label={`Open photo: ${title}`}>
           {img}

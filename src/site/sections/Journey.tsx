@@ -65,7 +65,7 @@ export function Journey() {
 
         <div className="j-track">
           {journey.map((j, i) => (
-            <article className={`j-card${j.highlight ? " is-key" : ""}`} key={j.title}>
+            <article className={`j-card glass${j.highlight ? " is-key" : ""}`} key={j.title}>
               <div className="j-top">
                 <span className="j-idx">{String(i + 1).padStart(2, "0")}</span>
                 <span className="j-tag">{j.tag}</span>

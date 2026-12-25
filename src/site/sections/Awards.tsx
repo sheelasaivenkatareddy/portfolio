@@ -41,7 +41,7 @@ export function Awards() {
         <div className="certs" data-batch="">
           {certs.map((c, i) => (
             <button className="cert" key={c.id} data-cursor="View" onClick={() => setOpen(i + offset)} aria-label={`Open certificate: ${c.title}`}>
-              <span className="cert-img">
+              <span className="cert-img glass">
                 <img src={c.image} alt="" loading="lazy" decoding="async" />
               </span>
               <span className="cert-meta">
