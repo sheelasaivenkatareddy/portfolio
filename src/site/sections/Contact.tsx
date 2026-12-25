@@ -53,7 +53,7 @@ export function Contact() {
     const body = `Hi Saivenkata,\n\n${form.message.trim()}\n\n— ${form.name.trim()}\n${form.email.trim()}`;
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
-    if (!prefersReducedMotion()) confetti({ particleCount: 90, spread: 75, origin: { y: 0.75 }, colors: ["#ff5a1f", "#f2efe9", "#111110"] });
+    if (!prefersReducedMotion()) confetti({ particleCount: 90, spread: 75, origin: { y: 0.75 }, colors: ["#a78bfa", "#22d3ee", "#f472b6", "#ffffff"] });
   };
 
   const field = (key: "name" | "email" | "message") => ({
@@ -103,7 +103,7 @@ export function Contact() {
             </ul>
           </div>
 
-          <div className="contact-form-wrap" data-reveal="">
+          <div className="contact-form-wrap glass" data-reveal="">
             {sent ? (
               <div className="sent" role="status">
                 <span className="sent-tick">

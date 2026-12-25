@@ -3,7 +3,7 @@
  * - Same-origin static files (hashed /assets, /images, /icons): cache first.
  * - Google Fonts: stale-while-revalidate.
  * Bump VERSION to drop old caches on the next deploy. */
-const VERSION = "v9"; // v9: editorial ink & paper redesign
+const VERSION = "v10"; // v10: cinematic dark redesign
 const CACHE = `portfolio-${VERSION}`;
 const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/images/profile.jpg"];
 

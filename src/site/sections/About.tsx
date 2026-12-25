@@ -52,7 +52,7 @@ export function About() {
 
         <div className="stats" data-stagger="">
           {STATS.map((s) => (
-            <div className="stat" key={s.label}>
+            <div className="stat glass" key={s.label}>
               <strong>
                 <CountUp value={s.value} duration={1.8} />
                 {s.plus && <sup>+</sup>}
@@ -64,7 +64,7 @@ export function About() {
 
         <div className="values" data-stagger="">
           {profile.values.map((v, i) => (
-            <article className="value" key={v.title}>
+            <article className="value glass" key={v.title}>
               <span className="value-n">0{i + 1}</span>
               <h3>{v.title}</h3>
               <p>{v.text}</p>

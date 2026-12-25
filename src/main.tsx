@@ -4,7 +4,7 @@ import "./styles/site.css";
 import App from "./App.tsx";
 import { initScrollEngine } from "./core/TickerBridge";
 
-// The page starts on paper; useMotion switches the tone as dark sections take the screen.
+// Both tones are dark shades; useMotion switches between them as sections take the screen.
 document.body.dataset.tone = "light";
 localStorage.removeItem("ssr-theme");
 
